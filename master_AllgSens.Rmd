@@ -1,0 +1,79 @@
+# Allergic Sensitization DNAm Colocalization
+
+# Computing allele frequencies among 1kg EAS and EUR participants
+```{bash}
+cd /gpfs/data/pierce-lab/james.li/AllgSens/data/1kg
+plink2 -bfile ./EUR/chr_all --freq cols=+pos --out ./EUR/EUR
+plink2 -bfile ./EAS/chr_all --freq cols=+pos --out ./EAS/EAS
+```
+
+# Preparing GWAS coloc inputs: harmonizing GWAS and allele frequency data in hg38
+```{r}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_gwas_windows.R
+```
+
+# Preparing mQTL coloc inputs
+```{bash}
+# extracting QTL summary statistics around each lead variant from colon, lung, and whole blood
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_1.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_2.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_3.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_4.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_5.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_6.tsv
+
+python /gpfs/data/pierce-lab/james.li/AllgSens/code/extract_mqtl_windows.py /gpfs/data/pierce-lab/james.li/AllgSens/input/lead_variant_parts/leadvariants_part_7.tsv
+```
+
+# Performing colocalization analysis and annotating CpGs involved in colocalizations with gene annotations
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/run_coloc_mqtl.R
+```
+
+# Comparing coloc results with previous GWAS hits and previous eQTL coloc
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/compare_previous_gwas_twas.R
+```
+
+# Identifying mQTLs involved in eQTMs
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/eqtm_analysis.R
+```
+
+# Generating tables to summarize coloc results
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/summarizing_overall_coloc_results.R
+```
+
+# Querying EWAS catalog for CpGs associated with allergy and immune-related studies
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/ewas_catalog_query.R
+```
+
+# Comparing CpGs identified in this study vs. EWASs of allergic sensitization
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/identify_cpgs_coloc_vs_ewas.R
+```
+
+# Performing enrichment analysis of colocalizing CpGs for genomic context and gene sets 
+```{r}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/cpg_enrichment_analyses.R
+```
+
+# Generating regional plots
+```{bash}
+Rscript /gpfs/data/pierce-lab/james.li/AllgSens/code/plotting_regional_plots.R
+```
+
+
+
+
+
+
+
+
